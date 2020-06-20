@@ -1,6 +1,6 @@
 This was created by
 
-- Move personalized information from every folders to some very specific folder
+- Move personalized information from every folders to some very specific folders
 
 ```sh
 /blog/**/*.md # Any deep nesting is possible
