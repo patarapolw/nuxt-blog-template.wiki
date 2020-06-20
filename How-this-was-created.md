@@ -18,21 +18,31 @@ brew install git-filter-repo # https://github.com/newren/git-filter-repo/blob/ma
 ```sh
 # Content repo
 git remote add upstream <GIT_UPSTREAM_URL>
-git fetch
+git fetch upstream
 git pull upstream master
 git remote remove upstream
-git filter-repo --path 'blog/**/*.md' --path 'media' --path theme.yml --force # and other related content folders in the past
+git filter-repo --path 'blog/**/*.md' --path 'media/' --path theme.yml --force # and other related content folders in the past
 git push origin master
 ```
 
 ```sh
 # Theme repo
 git remote add upstream <GIT_UPSTREAM_URL>
-git fetch
+git fetch upstream
 git pull upstream master
 git remote remove upstream
-git filter-repo --invert-paths --path 'blog/**/*.md' --path 'media' --path theme.yml --force # and other related content folders in the past
+git filter-repo --invert-paths --path 'blog/**/*.md' --path 'media/' --path theme.yml --force # and other related content folders in the past
 echo '/content/' >> .gitignore
-git clone <GIT_CONTENT_URL> content
 git push origin master
+```
+
+```sh
+# Working repo
+git remote add upstream <GIT_THEME_URL>
+git fetch upstream
+git switch -c dev upstream/master
+git clone <GIT_CONTENT_URL> content
+git branch -D master
+git branch -m master
+git push -f origin master
 ```
