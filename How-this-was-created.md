@@ -46,6 +46,6 @@ git switch -c dev upstream/master
 git clone <GIT_CONTENT_URL> content
 git push origin dev
 git branch -D master
-git branch -m master
+git checkout master
 git push -f origin master
 ```
