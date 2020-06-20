@@ -36,12 +36,15 @@ echo '/content/' >> .gitignore
 git push origin master
 ```
 
+- Then, add `environmental variables` to Netlify as needed. After, if you working repo git is connected to Netlify
+
 ```sh
 # Working repo
 git remote add upstream <GIT_THEME_URL>
 git fetch upstream
 git switch -c dev upstream/master
 git clone <GIT_CONTENT_URL> content
+git push origin dev
 git branch -D master
 git branch -m master
 git push -f origin master
